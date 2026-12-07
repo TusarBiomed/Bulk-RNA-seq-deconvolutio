@@ -1,0 +1,14 @@
+# Configuration of the directories
+fastq_dir: "data/fastq" # contains paired-end RNA-seq fastq files
+
+output_dir: "results/quant" # Location of the quantification outputs
+
+# pre-built Salmon index
+salmon_index: "/mnt/lovelace/data/index/Homo_sapiens/salmon_index"
+
+threads: 64
+
+salmon:
+  libtype: "A"
+  num_gibbs_samples: 20
+  thinning_factor: 100

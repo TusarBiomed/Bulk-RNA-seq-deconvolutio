@@ -1,0 +1,41 @@
+import os
+
+configfile: "config.yaml"
+
+FASTQ_DIR = config["fastq_dir"]
+OUT_DIR = config["output_dir"]
+
+# Detect samples automatically from <sample>.1.fastq.gz files
+SAMPLES = glob_wildcards(os.path.join(FASTQ_DIR, "{sample}.1.fastq.gz")).sample
+
+
+rule all:
+    input:
+        expand(os.path.join(OUT_DIR, "{sample}", "quant.sf"), sample=SAMPLES),
+
+
+rule salmon_quant:
+    input:
+        r1=os.path.join(FASTQ_DIR, "{sample}.1.fastq.gz"),
+        r2=os.path.join(FASTQ_DIR, "{sample}.2.fastq.gz"),
+        index=config["salmon_index"],
+    output:
+        quant=os.path.join(OUT_DIR, "{sample}", "quant.sf"),
+    params:
+        outdir=lambda wc: os.path.join(OUT_DIR, wc.sample),
+        libtype=config["salmon"]["libtype"],
+        gibbs=config["salmon"]["num_gibbs_samples"],
+        thinning=config["salmon"]["thinning_factor"],
+    threads: config["threads"]
+    log:
+        os.path.join(OUT_DIR, "logs", "{sample}.log"),
+    conda:
+        "workflow/envs/salmon.yaml"
+    shell:
+        """
+        salmon quant -i {input.index} -l {params.libtype} -p {threads} \
+            --gcBias --validateMappings \
+            --numGibbsSamples {params.gibbs} --thinningFactor {params.thinning} \
+            -1 {input.r1} -2 {input.r2} \
+            -o {params.outdir} > {log} 2>&1
+        """
