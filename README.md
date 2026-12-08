@@ -98,11 +98,11 @@ statistic**.
 
 ### 4.2 Bootstrap likelihood-ratio test
 
-Let $\hat{\bm{\Theta}}$ maximise the log-likelihood over $\mathcal{M}$ and
-$\hat{\bm{\Theta}}_0^{(ik)}$ over $\mathcal{M}_0^{(ik)}$.  Therefore, the
+Let $\hat{\boldsymbol{\Theta}}$ maximise the log-likelihood over $\mathcal{M}$ and
+$\hat{\boldsymbol{\Theta}}_0^{(ik)}$ over $\mathcal{M}_0^{(ik)}$.  Therefore, the
 likelihood-ratio statistic is
 
-$$T_{ik} = 2\Bigl[\log\mathcal{L}(\hat{\bm{\Theta}})-\log\mathcal{L}\bigl(\hat{\bm{\Theta}}_0^{(ik)}\bigr)\Bigr] = 2\Bigl[f\bigl(\hat{\bm{\Theta}}_0^{(ik)}\bigr)-f\bigl(\hat{\bm{\Theta}}\bigr)\Bigr]$$
+$$T_{ik} = 2\Bigl[\log\mathcal{L}(\hat{\boldsymbol{\Theta}})-\log\mathcal{L}\bigl(\hat{\boldsymbol{\Theta}}_0^{(ik)}\bigr)\Bigr] = 2\Bigl[f\bigl(\hat{\boldsymbol{\Theta}}_0^{(ik)}\bigr)-f\bigl(\hat{\boldsymbol{\Theta}}\bigr)\Bigr]$$
 
 Its null distribution is obtained by the pair-specific parametric bootstrap and multiple testing correction is applied across gene–cell-type pairs.
 
@@ -129,14 +129,14 @@ Methods are evaluated on **proportion accuracy** (RMSE, MAE, Pearson/Spearman), 
 The three estimators of Section 3 were compared on simulated data produced from Section 5.
 
 ** Estimation accuracy across optimisers.**
-`figures/fig_optimizer_accuracy.png`
+![Optimizer accuracy comparison](figures/fig_optimizer_accuracy.png)
 On non-null pairs, Csiszár has the smallest 
 RMSE ($0.70\pm0.07$ vs.\ $0.94\pm0.41$ hybrid and $1.01\pm0.12$ L-BFGS) but the largest median error ($0.51$ vs.\ $0.28$ and $0.25$) and 
 the lowest sign accuracy ($0.82$ vs.\ $0.91$ and $0.89$). This pattern suggests uniformly moderate errors for Csiszár and a smaller typical 
 but heavier-tailed error for hybrid and L-BFGS.
 
 ** Objective convergence.**
-`figures/fig_optimizer_objective.png`
+![Optimizer objective convergence](figures/fig_optimizer_objective.png)
 The Csiszár needs $12.2\pm1.3$\,s and is the only optimiser that met its convergence criterion 
 in all replicates. The L-BFGS needs $46\pm11$\,s and ended at its 30-iteration cap each time.
 The hybrid estimator is the fastest ($7.5\pm1.6$\,s) but stopped through its stall criterion after 
