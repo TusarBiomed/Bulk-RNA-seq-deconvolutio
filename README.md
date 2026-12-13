@@ -95,7 +95,7 @@ Cell-type-specific log2 fold changes are targeted via the Delta method. The
 mean and variance of the fitted expression parameters are obtained from the
 observed information. The parameter covariance is estimated at the optimum and uncertainty is propagated to $\Delta_{ik}$ via the **Delta method**:
 
-$$ V(\gamma_{uv}) \approx \nabla f(\hat{\bm{\theta}}_{uv})^T \cdot \bm{\Sigma}_{uv} \cdot \nabla f(\hat{\bm{\theta}}_{uv}) $$
+$$ V(\gamma_{uv}) \approx \nabla f(\hat{\boldsymbol{\theta}}_{uv})^T \cdot {\boldsymbol{\Sigma}_{uv}} \cdot \nabla f(\hat{\boldsymbol{\theta}}_{uv}) $$
 
 The hypothesis $H_0: \Delta_{ik} = 0$ is tested with the **Wald
 statistic**:
