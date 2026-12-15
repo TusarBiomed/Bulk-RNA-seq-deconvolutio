@@ -1,5 +1,3 @@
-# Bayesian Based Probabilistic Deconvolution Method for Bulk RNA-seq Data
-
 # Probabilistic Deconvolution of Bulk RNA-seq Data
 
 **A Dirichlet–Multinomial framework for cell-type- and condition-specific expression inference**
